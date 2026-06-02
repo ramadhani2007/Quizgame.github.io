@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #1a0b3b;
+            color: #ffffff;
+            line-height: 1.6;
+            background-image: 
+                linear-gradient(rgba(255, 30, 150, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 30, 150, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at top left, rgba(180, 20, 150, 0.4), transparent 60%),
+                radial-gradient(circle at bottom right, rgba(100, 20, 180, 0.4), transparent 60%);
+            background-size: 40px 35px, 40px 35px, cover, cover;
+            background-attachment: fixed;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff2e9a;
+            cursor: pointer;
+        }
+
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .nav-menu a:hover {
+            opacity: 1;
+            color: #ff2e9a;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px 8%;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: #d8d8d8;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .jam-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px solid #ff2e9a;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 46, 154, 0.2);
+        }
+
+        .tombol-pink {
+            background: linear-gradient(90deg, #ff2e9a, #9c27b0);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 3px;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(255, 46, 154, 0.3);
+            transition: 0.3s;
+        }
+        .tombol-pink:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(255, 46, 154, 0.5);
+        }
+
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99;
+            display: none;
+        }
+
+        .popup-box {
+            background-color: #ffffff;
+            color: #222;
+            padding: 25px;
+            border-radius: 5px;
+            width: 380px;
+            box-shadow: 0 0 20px rgba(255, 30, 150, 0.2);
+        }
+
+        .popup-box h2 {
+            color: #ff2e9a;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .popup-box ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .popup-tombol {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .tombol-batal {
+            background: transparent;
+            border: 1px solid #ff2e9a;
+            color: #ff2e9a;
+            padding: 6px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .wadah-kuis {
+            max-width: 480px;
+            margin: 40px auto;
+            display: none;
+        }
+
+        .kotak-kuis {
+            background-color: #120b2b;
+            border: 1px solid #ff2e9a;
+            border-radius: 6px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(255, 46, 154, 0.15);
+        }
+
+        .judul-kuis {
+            background: linear-gradient(90deg, #6b1a9e, #ff2e9a);
+            padding: 6px;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .header-atas {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .skor-box {
+            color: #ff2e9a;
+            font-weight: 500;
+        }
+
+        .pertanyaan h3 {
+            font-size: 16px;
+            margin-bottom: 18px;
+            color: #fff;
+        }
+
+        .pilihan-jawaban {
+            display: block;
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid #554488;
+            padding: 8px 12px;
+            margin: 8px 0;
+            text-align: left;
+            color: #ddd;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pilihan-jawaban:hover {
+            border-color: #ff2e9a;
+            color: #fff;
+        }
+
+        .benar {
+            border-color: #28c750 !important;
+            color: #28c750 !important;
+            background-color: rgba(40, 199, 80, 0.1) !important;
+        }
+        .salah {
+            border-color: #ff3355 !important;
+            color: #ff3355 !important;
+            background-color: rgba(255, 51, 85, 0.1) !important;
+        }
+
+        .bawah-kuis {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .tombol-next {
+            background: linear-gradient(90deg, #6b1a9e, #ff2e9a);
+            color: white;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 3px;
+            cursor: pointer;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .tombol-next.aktif {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .halaman-menu {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: rgba(18, 11, 43, 0.8);
+            border: 1px solid #ff2e9a;
+            padding: 30px;
+            border-radius: 8px;
+            display: none;
+        }
+        .halaman-menu h2 {
+            color: #ff2e9a;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="kembaliKeAwal()">Quiz.</div>
+        <div class="nav-menu">
+            <a href="#" onclick="tampilkanHalaman('home')">Home</a>
+            <a href="#" onclick="tampilkanHalaman('about')">About</a>
+            <a href="#" onclick="tampilkanHalaman('services')">Services</a>
+            <a href="#" onclick="tampilkanHalaman('contact')">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="halamanAwal">
+        <h1>Quiz Antariksa</h1>
+        <p>Uji wawasanmu tentang luar angkasa, planet, bintang, dan galaksi. Tantang dirimu dan lihat seberapa luas pengetahuanmu tentang alam semesta!</p>
+        <button class="tombol-pink" onclick="bukaPopup()">MULAI</button>
+    </section>
+
+    <div class="halaman-menu" id="halamanAbout">
+        <h2>Tentang Kami</h2>
+        <p>Website kuis ini dibuat untuk menguji dan menambah wawasan pengetahuan umum khususnya mengenai Antariksa dan Tata Surya.</p>
+    </div>
+
+    <div class="halaman-menu" id="halamanServices">
+        <h2>Layanan Kami</h2>
+        <p>Menyediakan kuis edukasi, informasi seputar astronomi, dan pembelajaran interaktif yang seru dan mudah dipahami.</p>
+    </div>
+
+    <div class="halaman-menu" id="halamanContact">
+        <h2>Hubungi Kami</h2>
+        <p>Email: info@quiz.com<br>Instagram: @Quiz_Official<br>WhatsApp: 089687577145</p>
+    </div>
+
+    <div class="popup-overlay" id="popupPanduan">
+        <div class="popup-box">
+            <h2>Quiz Guide</h2>
+            <ul>
+                <li>Jawab soal dengan teliti.</li>
+                <li>Pilih satu jawaban yang paling benar.</li>
+                <li>Setelah memilih jawaban tidak bisa diubah.</li>
+                <li>Untuk soal ESAI, ketik jawaban lalu klik tombol "Kunci Jawaban".</li>
+                <li>Skor akan langsung muncul di pojok kanan atas.</li>
+                <li>Kerjakan sampai selesai semua soal.</li>
+            </ul>
+            <div class="popup-tombol">
+                <button class="tombol-batal" onclick="tutupPopup()">KELUAR</button>
+                <button class="tombol-pink" onclick="mulaiKuis()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="wadah-kuis" id="halamanKuis">
+        <div class="kotak-kuis">
+            <div class="judul-kuis">Pengetahuan Antariksa</div>
+            
+            <div class="header-atas">
+                <span>Uji Wawasan Luar Angkasa</span>
+                <span class="skor-box">Score: <span id="skorNilai">0</span> / 50</span>
+            </div>
+
+            <div class="pertanyaan" id="soal1">
+                <h3>1. Pusat dari tata surya kita adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Matahari</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Bumi</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Bulan</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Mars</button>
+            </div>
+
+            <div class="pertanyaan" id="soal2" style="display:none;">
+                <h3>2. Planet yang paling dekat dengan Matahari adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Venus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Merkurius</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Mars</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Jupiter</button>
+            </div>
+
+            <div class="pertanyaan" id="soal3" style="display:none;">
+                <h3>3. Planet yang dikenal sebagai planet merah adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Venus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Jupiter</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. Mars</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Saturnus</button>
+            </div>
+
+            <div class="pertanyaan" id="soal4" style="display:none;">
+                <h3>4. Planet yang memiliki cincin paling indah dan terlihat jelas adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Uranus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Neptunus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Jupiter</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">D. Saturnus</button>
+            </div>
+
+            <div class="pertanyaan" id="soal5" style="display:none;">
+                <h3>5. Planet terbesar dalam tata surya kita adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Bumi</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Jupiter</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Saturnus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Uranus</button>
+            </div>
+
+            <div class="pertanyaan" id="soal6" style="display:none;">
+                <h3>6. Berapakah jumlah planet dalam tata surya kita saat ini?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. 7</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. 9</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. 8</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. 10</button>
+            </div>
+
+            <div class="pertanyaan" id="soal7" style="display:none;">
+                <h3>7. Satelit alami dari planet Bumi adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Matahari</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Bulan</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Phobos</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Deimos</button>
+            </div>
+
+            <div class="pertanyaan" id="soal8" style="display:none;">
+                <h3>8. Planet yang paling panas meskipun bukan yang paling dekat dengan Matahari adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Merkurius</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Venus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Mars</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Neptunus</button>
+            </div>
+
+            <div class="pertanyaan" id="soal9" style="display:none;">
+                <h3>9. Planet yang berputar miring hampir 90 derajat seperti tidur adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Neptunus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Saturnus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. Uranus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Jupiter</button>
+            </div>
+
+            <div class="pertanyaan" id="soal10" style="display:none;">
+                <h3>10. Benda langit yang sering disebut bintang berekor adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Komet</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Asteroid</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Meteor</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Planet Kerdil</button>
+            </div>
+
+            <div class="pertanyaan" id="soal11" style="display:none;">
+                <h3>11. Di manakah letak sabuk asteroid dalam tata surya?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Antara Bumi dan Mars</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Antara Mars dan Jupiter</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Antara Jupiter dan Saturnus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Di luar Neptunus</button>
+            </div>
+
+            <div class="pertanyaan" id="soal12" style="display:none;">
+                <h3>12. Planet yang dulunya dianggap planet namun sekarang digolongkan sebagai planet kerdil adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Ceres</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Eris</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. Pluto</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Makemake</button>
+            </div>
+
+            <div class="pertanyaan" id="soal13" style="display:none;">
+                <h3>13. Apa nama galaksi tempat tata surya kita berada?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Andromeda</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Bima Sakti</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Triangulum</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Awan Magellan</button>
+            </div>
+
+            <div class="pertanyaan" id="soal14" style="display:none;">
+                <h3>14. Bintang yang paling dekat dengan Bumi adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Proxima Centauri</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Matahari</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Sirius</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Alpha Centauri</button>
+            </div>
+
+            <div class="pertanyaan" id="soal15" style="display:none;">
+                <h3>15. Apa nama fenomena ketika Bulan menutupi Matahari?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Gerhana Matahari</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Gerhana Bulan</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Pasang Surut</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Hujan Meteor</button>
+            </div>
+
+            <div class="pertanyaan" id="soal16" style="display:none;">
+                <h3>16. Planet yang memiliki hari terpendek (berputar paling cepat) adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Bumi</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Saturnus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. Jupiter</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Neptunus</button>
+            </div>
+
+            <div class="pertanyaan" id="soal17" style="display:none;">
+                <h3>17. Zat utama penyusun Matahari adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Besi dan Nikel</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Hidrogen dan Helium</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Oksigen dan Karbon</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Nitrogen dan Metana</button>
+            </div>
+
+            <div class="pertanyaan" id="soal18" style="display:none;">
+                <h3>18. Apa nama satelit terbesar milik planet Saturnus?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Titan</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Ganymede</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Europa</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Callisto</button>
+            </div>
+
+            <div class="pertanyaan" id="soal19" style="display:none;">
+                <h3>19. Teori yang menyatakan alam semesta dimulai dari ledakan titik tunggal yang sangat padat dinamakan?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Teori Nebula</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Teori Big Bang</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Teori Keadaan Tetap</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Teori Planetesimal</button>
+            </div>
+
+            <div class="pertanyaan" id="soal20" style="display:none;">
+                <h3>20. Benda langit yang berhasil masuk atmosfer Bumi dan terbakar sebelum menyentuh tanah dinamakan?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Meteorit</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Meteor</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Meteoroid</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Asteroid</button>
+            </div>
+
+            <div class="pertanyaan" id="soal21" style="display:none;">
+                <h3>21. Siapakah manusia pertama yang berhasil terbang ke luar angkasa?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Yuri Gagarin</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Neil Armstrong</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Buzz Aldrin</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. John Glenn</button>
+            </div>
+
+            <div class="pertanyaan" id="soal22" style="display:none;">
+                <h3>22. Planet yang memiliki waktu rotasi lebih lama dibandingkan waktu revolusinya adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Venus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Merkurius</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Mars</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Jupiter</button>
+            </div>
+
+            <div class="pertanyaan" id="soal23" style="display:none;">
+                <h3>23. Apa nama teleskop luar angkasa canggih pengganti Hubble yang diluncurkan NASA pada akhir 2021?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Kepler Space Telescope</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. James Webb Space Telescope</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Spitzer Space Telescope</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Chandra X-ray</button>
+            </div>
+
+            <div class="pertanyaan" id="soal24" style="display:none;">
+                <h3>24. Lapisan terluar atmosfer Matahari yang terlihat seperti mahkota saat gerhana total disebut?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Fotosfer</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Kromosfer</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. Korona</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Inti Matahari</button>
+            </div>
+
+            <div class="pertanyaan" id="soal25" style="display:none;">
+                <h3>25. Galaksi terdekat dari Bima Sakti yang ukurannya jauh lebih besar adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Andromeda</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Magellan Besar</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Triangulum</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Sombrero</button>
+            </div>
+
+            <div class="pertanyaan" id="soal26" style="display:none;">
+                <h3>26. Gunung berapi terbesar di tata surya bernama Olympus Mons terletak di planet?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Venus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Mars</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Merkurius</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Bumi</button>
+            </div>
+
+            <div class="pertanyaan" id="soal27" style="display:none;">
+                <h3>27. Satelit alam terbesar di Tata Surya kita yang mengitari Jupiter adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Ganymede</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Titan</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Triton</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Io</button>
+            </div>
+
+            <div class="pertanyaan" id="soal28" style="display:none;">
+                <h3>28. Apa sebutan bagi bintang mati yang sangat padat hingga cahayanya pun tidak bisa lolos dari gravitasinya?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Nebula</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Supernova</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. Lubang Hitam (Black Hole)</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Katai Putih</button>
+            </div>
+
+            <div class="pertanyaan" id="soal29" style="display:none;">
+                <h3>29. Fenomena badai raksasa berbentuk bintik merah besar (Great Red Spot) dapat ditemukan di planet?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Saturnus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Jupiter</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Mars</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Neptunus</button>
+            </div>
+
+            <div class="pertanyaan" id="soal30" style="display:none;">
+                <h3>30. Satelit buatan manusia pertama yang berhasil diluncurkan ke luar angkasa bernama?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Sputnik 1</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Explorer 1</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Apollo 11</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Vostok 1</button>
+            </div>
+
+            <div class="pertanyaan" id="soal31" style="display:none;">
+                <h3>31. Satelit milik planet Neptunus yang mengorbit dengan arah berlawanan (retrograde) adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Triton</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Nereid</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Proteus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Charon</button>
+            </div>
+
+            <div class="pertanyaan" id="soal32" style="display:none;">
+                <h3>32. Apa nama batuan luar angkasa yang berhasil lolos atmosfer dan jatuh sampai ke permukaan bumi?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Meteor</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Meteorit</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Meteoroid</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Asteroid</button>
+            </div>
+
+            <div class="pertanyaan" id="soal33" style="display:none;">
+                <h3>33. Jarak rata-rata antara Bumi dan Matahari sering digunakan sebagai satuan astronomi bernama?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Tahun Cahaya</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Satuan Astronomi (AU)</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Parsec</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Kilometer</button>
+            </div>
+
+            <div class="pertanyaan" id="soal34" style="display:none;">
+                <h3>34. Komet terkenal yang melintas dekat Bumi setiap 75-76 tahun sekali adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Komet Halley</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Komet Hale-Bopp</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Komet Shoemaker-Levy 9</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Komet Borrelly</button>
+            </div>
+
+            <div class="pertanyaan" id="soal35" style="display:none;">
+                <h3>35. Berapa perkiraan usia alam semesta kita saat ini menurut estimasi para ilmuwan?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. 4,5 Miliar Tahun</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. 13,8 Miliar Tahun</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. 10 Miliar Tahun</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. 20 Miliar Tahun</button>
+            </div>
+
+            <div class="pertanyaan" id="soal36" style="display:none;">
+                <h3>36. Planet di tata surya yang memiliki densitas (massa jenis) paling rendah hingga bisa mengapung di air adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Jupiter</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Saturnus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Uranus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Neptunus</button>
+            </div>
+
+            <div class="pertanyaan" id="soal37" style="display:none;">
+                <h3>37. Wilayah di luar orbit Neptunus yang dipenuhi objek es dan planet kerdil disebut?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Sabuk Kuiper</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Sabuk Asteroid</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Awan Oort</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Galaksi Satelit</button>
+            </div>
+
+            <div class="pertanyaan" id="soal38" style="display:none;">
+                <h3>38. Kejadian hancurnya atau meledaknya suatu bintang secara masif di akhir masa hidupnya dinamakan?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Nebula</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Supernova</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Protokol Star</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Black Hole</button>
+            </div>
+
+            <div class="pertanyaan" id="soal39" style="display:none;">
+                <h3>39. Pancaran cahaya warna-warni di langit kutub akibat interaksi angin surya dengan medan magnet bumi disebut?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Aurora</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Pelangi Malam</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Nebula Planeter</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Suar Surya</button>
+            </div>
+
+            <div class="pertanyaan" id="soal40" style="display:none;">
+                <h3>40. Nama lembaga antariksa resmi milik negara Amerika Serikat adalah?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Roscosmos</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. ESA</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. NASA</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. JAXA</button>
+            </div>
+
+            <div class="pertanyaan" id="soal41" style="display:none;">
+                <h3>41. Berapa buah satelit alami yang dimiliki oleh planet Mars?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. 1</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. 2</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. 4</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Tidak ada</button>
+            </div>
+
+            <div class="pertanyaan" id="soal42" style="display:none;">
+                <h3>42. Berapa lama waktu yang dibutuhkan cahaya Matahari untuk sampai ke permukaan Bumi?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. 8 detik</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. 8 menit</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. 24 jam</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. 1 tahun</button>
+            </div>
+
+            <div class="pertanyaan" id="soal43" style="display:none;">
+                <h3>43. Gaya yang menjaga planet-planet agar tetap berada di jalur orbitnya mengelilingi Matahari dinamakan?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Gaya Magnet</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Gaya Sentrifugal</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">C. Gaya Gravitasi</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Gaya Gesek</button>
+            </div>
+
+            <div class="pertanyaan" id="soal44" style="display:none;">
+                <h3>44. Apa sebutan bagi awan gas dan debu antarbintang tempat lahirnya bintang-bintang baru?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">A. Nebula</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">B. Pulsar</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Kvazar</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Asteroid</button>
+            </div>
+
+            <div class="pertanyaan" id="soal45" style="display:none;">
+                <h3>45. Siapakah tokoh astronomi dunia yang pertama kali menggunakan teleskop untuk mengamate benda langit?</h3>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">A. Isaac Newton</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'benar')">B. Galileo Galilei</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">C. Nicolaus Copernicus</button>
+                <button class="pilihan-jawaban" onclick="cekJawaban(this, 'salah')">D. Johannes Kepler</button>
+            </div>
+
+            <div class="pertanyaan" id="soal46" style="display:none;">
+                <h3>46. [ESAI] Sebutkan nama galaksi spiral terdekat dari galaksi Bima Sakti kita!</h3>
+                <input type="text" id="esai46" style="width:100%; padding:8px; border-radius:3px; border:1px solid #554488; background:#120b2b; color:#fff; margin-bottom:12px;" placeholder="Tulis jawaban Anda di sini...">
+                <button class="tombol-pink" style="padding:5px 15px; font-size:13px;" onclick="cekJawabanEsai(46, 'andromeda')">Kunci Jawaban</button>
+            </div>
+
+            <div class="pertanyaan" id="soal47" style="display:none;">
+                <h3>47. [ESAI] Apa nama satelit alami satu-satunya yang dimiliki oleh planet Bumi?</h3>
+                <input type="text" id="esai47" style="width:100%; padding:8px; border-radius:3px; border:1px solid #554488; background:#120b2b; color:#fff; margin-bottom:12px;" placeholder="Tulis jawaban Anda di sini...">
+                <button class="tombol-pink" style="padding:5px 15px; font-size:13px;" onclick="cekJawabanEsai(47, 'bulan')">Kunci Jawaban</button>
+            </div>
+
+            <div class="pertanyaan" id="soal48" style="display:none;">
+                <h3>48. [ESAI] Apakah planet terbesar di dalam sistem tata surya kita?</h3>
+                <input type="text" id="esai48" style="width:100%; padding:8px; border-radius:3px; border:1px solid #554488; background:#120b2b; color:#fff; margin-bottom:12px;" placeholder="Tulis jawaban Anda di sini...">
+                <button class="tombol-pink" style="padding:5px 15px; font-size:13px;" onclick="cekJawabanEsai(48, 'jupiter')">Kunci Jawaban</button>
+            </div>
+
+            <div class="pertanyaan" id="soal49" style="display:none;">
+                <h3>49. [ESAI] Berapakah jumlah keseluruhan planet utama yang mengitari Matahari saat ini?</h3>
+                <input type="text" id="esai49" style="width:100%; padding:8px; border-radius:3px; border:1px solid #554488; background:#120b2b; color:#fff; margin-bottom:12px;" placeholder="Tulis jawaban Anda di sini...">
+                <button class="tombol-pink" style="padding:5px 15px; font-size:13px;" onclick="cekJawabanEsai(49, '8')">Kunci Jawaban</button>
+            </div>
+
+            <div class="pertanyaan" id="soal50" style="display:none;">
+                <h3>50. [ESAI] Bintang terdekat dengan planet bumi yang menjadi pusat tata surya dinamakan?</h3>
+                <input type="text" id="esai50" style="width:100%; padding:8px; border-radius:3px; border:1px solid #554488; background:#120b2b; color:#fff; margin-bottom:12px;" placeholder="Tulis jawaban Anda di sini...">
+                <button class="tombol-pink" style="padding:5px 15px; font-size:13px;" onclick="cekJawabanEsai(50, 'matahari')">Kunci Jawaban</button>
+            </div>
+
+            <div class="bawah-kuis">
+                <span>Soal <span id="nomorSoalAktif">1</span> dari 50</span>
+                <button class="tombol-next" id="btnNext" onclick="soalSelanjutnya()">Berikutnya</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="jam-box" id="jamDigital">00:00:00</div>
+
+    <script>
+        // Logika Navigasi dan Halaman
+        function tampilkanHalaman(namaHalaman) {
+            document.getElementById('halamanAwal').style.display = 'none';
+            document.getElementById('halamanKuis').style.display = 'none';
+            document.getElementById('halamanAbout').style.display = 'none';
+            document.getElementById('halamanServices').style.display = 'none';
+            document.getElementById('halamanContact').style.display = 'none';
+
+            if (namaHalaman === 'home') document.getElementById('halamanAwal').style.display = 'flex';
+            if (namaHalaman === 'about') document.getElementById('halamanAbout').style.display = 'block';
+            if (namaHalaman === 'services') document.getElementById('halamanServices').style.display = 'block';
+            if (namaHalaman === 'contact') document.getElementById('halamanContact').style.display = 'block';
+        }
+
+        function kembaliKeAwal() {
+            tampilkanHalaman('home');
+        }
+
+        // Logika Popup Panduan
+        function bukaPopup() {
+            document.getElementById('popupPanduan').style.display = 'flex';
+        }
+        function tutupPopup() {
+            document.getElementById('popupPanduan').style.display = 'none';
+        }
+
+        // Logika Sistem Kuis
+        let soalSekarang = 1;
+        let skorTotal = 0;
+        let totalSoal = 50;
+
+        function mulaiKuis() {
+            tutupPopup();
+            document.getElementById('halamanAwal').style.display = 'none';
+            document.getElementById('halamanAbout').style.display = 'none';
+            document.getElementById('halamanServices').style.display = 'none';
+            document.getElementById('halamanContact').style.display = 'none';
+            document.getElementById('halamanKuis').style.display = 'block';
+            
+            // Reset keadaan kuis
+            soalSekarang = 1;
+            skorTotal = 0;
+            perbaruiSkor();
+            
+            // Reset semua input esai & pilihan ganda ke kondisi awal
+            for(let i=1; i<=totalSoal; i++) {
+                if(i <= 45) {
+                    let s = document.getElementById('soal' + i);
+                    let btns = s.querySelectorAll('.pilihan-jawaban');
+                    btns.forEach(btn => {
+                        btn.style.pointerEvents = 'auto';
+                        btn.classList.remove('benar', 'salah');
+                    });
+                } else {
+                    let inputEsai = document.getElementById('esai' + i);
+                    if(inputEsai) {
+                        inputEsai.value = "";
+                        inputEsai.disabled = false;
+                        inputEsai.style.borderColor = "#554488";
+                        inputEsai.style.backgroundColor = "#120b2b";
+                    }
+                }
+            }
+            
+            tampilkanSoalAktif();
+        }
+
+        function tampilkanSoalAktif() {
+            // Sembunyikan semua soal terlebih dahulu
+            for (let i = 1; i <= totalSoal; i++) {
+                let s = document.getElementById('soal' + i);
+                if (s) s.style.display = 'none';
+            }
+            // Tampilkan satu yang aktif
+            document.getElementById('soal' + soalSekarang).style.display = 'block';
+            document.getElementById('nomorSoalAktif').innerText = soalSekarang;
+            
+            // Kunci tombol "Berikutnya" agar menjawab dulu
+            let btnNext = document.getElementById('btnNext');
+            btnNext.classList.remove('aktif');
+        }
+
+        // Logika Pemeriksaan Pilihan Ganda
+        function cekJawaban(elemenTombol, status) {
+            let parentSoal = elemenTombol.parentElement;
+            let semuaTombolPilihan = parentSoal.querySelectorAll('.pilihan-jawaban');
+
+            // Matikan klik tombol pilihan lain setelah dipilih
+            semuaTombolPilihan.forEach(btn => {
+                btn.style.pointerEvents = 'none';
+                if (btn.getAttribute('onclick').includes("'benar'")) {
+                    btn.classList.add('benar'); // Tampilkan warna hijau di jawaban benar asli
+                }
+            });
+
+            if (status === 'benar') {
+                elemenTombol.classList.add('benar');
+                skorTotal += 1; 
+            } else {
+                elemenTombol.classList.add('salah');
+            }
+
+            perbaruiSkor();
+            document.getElementById('btnNext').classList.add('aktif');
+        }
+
+        // Logika Pemeriksaan Jawaban Esai
+        function cekJawabanEsai(nomorSoal, kunciJawabanBenar) {
+            let inputUser = document.getElementById('esai' + nomorSoal);
+            
+            if (inputUser.disabled) return; // Mencegah klik berulang kali jika sudah dijawab
+
+            let jawabanUser = inputUser.value.trim().toLowerCase();
+
+            if (jawabanUser === "") {
+                alert("Silakan ketik jawaban Anda terlebih dahulu!");
+                return;
+            }
+
+            inputUser.disabled = true;
+            
+            // Validasi kecocokan kata kunci esai
+            if (jawabanUser.includes(kunciJawabanBenar)) {
+                inputUser.style.borderColor = "#28c750";
+                inputUser.style.backgroundColor = "rgba(40, 199, 80, 0.1)";
+                skorTotal += 1; 
+            } else {
+                inputUser.style.borderColor = "#ff3355";
+                inputUser.style.backgroundColor = "rgba(255, 51, 85, 0.1)";
+                alert("Jawaban kurang tepat. Jawaban yang benar adalah: " + kunciJawabanBenar.toUpperCase());
+            }
+
+            perbaruiSkor();
+            document.getElementById('btnNext').classList.add('aktif');
+        }
+
+        function perbaruiSkor() {
+            document.getElementById('skorNilai').innerText = skorTotal;
+        }
+
+        function soalSelanjutnya() {
+            // Validasi apakah user sudah menjawab sebelum menekan tombol "Berikutnya"
+            let btnNext = document.getElementById('btnNext');
+            if (!btnNext.classList.contains('aktif')) return;
+
+            if (soalSekarang < totalSoal) {
+                soalSekarang++;
+                tampilkanSoalAktif();
+            } else {
+                alert("Selamat! Anda telah menyelesaikan seluruh rangkaian Quiz Antariksa.\nSkor Akhir Anda: " + skorTotal + " / 50");
+                kembaliKeAwal();
+            }
+        }
+
+        // Fitur Jam Digital Widget pojok kanan bawah
+        setInterval(() => {
+            let waktu = new Date();
+            let jam = String(waktu.getHours()).padStart(2, '0');
+            let menit = String(waktu.getMinutes()).padStart(2, '0');
+            let detik = String(waktu.getSeconds()).padStart(2, '0');
+            let wadahJam = document.getElementById('jamDigital');
+            if(wadahJam) {
+                wadahJam.innerText = `${jam}:${menit}:${detik}`;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
